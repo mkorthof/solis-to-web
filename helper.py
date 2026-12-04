@@ -208,13 +208,11 @@ def set_index_values(payload, data) -> dict:
 def write_data(payload):
     ''' Get data from json. Generate and write plot and message as html files and update index '''
     data = {}
-    for period in config.PERIODS:
-        data[period] = message.get(period)
+    data.update({period: message.get(period) for period in config.PERIODS})
     for period in config.PERIODS:
         for plot_key in config.PLOTS:
             plot_values = plot.values(period, plot_key, data[period])
             plot.write_plot(period, plot_key, plot_values, config.PLOTS[plot_key].get('type'))
-    for period in config.PERIODS:
         with open(f'{config.WEBDIR}/messages_{period}.html', 'w', encoding='utf-8', errors='ignore') as f:
             f.write(web.messages_html(period, data.get(period, {})))
     with open(f'{config.WEBDIR}/plots_all.html', 'w', encoding='utf-8', errors='ignore') as f:
