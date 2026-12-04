@@ -18,10 +18,12 @@ def values(period, plot_key, data):
     if not (pathlib.Path(config.WEBDIR) / config.PLOTDIR).is_dir():
         print(f'ERROR: {config.WEBDIR}/{config.PLOTDIR} does not exist')
         return
-    plot_params = config.PLOTS[plot_key]
+    if not config.PLOTS.get(plot_key):
+        return
     if not data:
         print(f'ERROR: plot - missing data for period "{period}", plot "{plot_key}"')
         return
+    plot_params = config.PLOTS[plot_key]
 
     # Example:
     #   plot_x = timestamps, plot_y = field values from data (json) e.g.
@@ -65,7 +67,7 @@ def values(period, plot_key, data):
     return values
 
 
-def ts_to_dt_obj(values):
+def timestamp_to_dt_obj(values):
     # TODO: check if we need to convert ts to datetime_obj
     #       e.g.    if isinstance(v, int) or isinstance(v, str)
     #               if not isinstance(v, datetime.datetime.date)
@@ -88,38 +90,33 @@ def write_plot(period, plot_key, values, chart_type):
     if not helper.is_valid_filename(plot_fn):
         print(f'ERROR: generating plot (invalid filename "{plot_fn}")')
         return
+    # x-axis values needs to be datetime obj or iso date str
     try:
-        #fig = px.line(
-        #    #x=plot_x,
-        #    #y=plot_y,
-        #    #values,
-        #    title=f'📈 {period.capitalize()} - {plot_params['name']}'
-        #) 
-
-        # x-axis values needs to be datetime obj or iso date str
-
+        # fig = px.line(x=plot_x, y=plot_y, values, title=f'📈 {period.capitalize()} - {plot_params['name']}')) 
         if chart_type == 'line':
             fig = px.line(
                 x=[v['x'] for v in values],
                 y=[v['y'] for v in values],
-                title=f'📈 {period.capitalize()} - {plot_params['name']}'
+                title=f'📈 {period.capitalize()} - {plot_params.get('name')}'
             )
-            fig.update_traces(connectgaps=False, line_color=plot_params['color'])
-
+            fig.update_traces(connectgaps=False)
+            if plot_params.get('color'):
+                fig.update_traces(line_color=plot_params.get('color'))
         if chart_type == 'bar':
             fig = px.bar(
                 x=[v['x'] for v in values],
                 y=[v['y'] for v in values],
-                title=f'📈 {period.capitalize()} - {plot_params['name']}'
+                title=f'📈 {period.capitalize()} - {plot_params.get('name')}'
             )
-
+            if plot_params.get('color'):
+                fig.update_traces(marker_color=plot_params.get('color'))
         fig.update_layout(
             xaxis_title='',
-            yaxis_title=plot_params['unit'],
+            yaxis_title=plot_params.get('unit'),
             font_size=10,
             paper_bgcolor='rgba(255,255,255, 0)'
         )
-        #fig.update_layout(showlegend=False)
+        # fig.update_layout(showlegend=False)
         fig.write_html(f'{config.WEBDIR}/{config.PLOTDIR}/{plot_fn}', include_plotlyjs='plotly.min.js', full_html=False)
     except Exception as e:
         print(f'ERROR: plot - {e} ("{period} {plot_key}")') 
