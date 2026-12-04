@@ -12,9 +12,9 @@ PID="$(pgrep -F solis.pid 2>/dev/null)"
 
 func_status() {
     if [ -n "$PID" ]; then
-        printf "\"%s\" is running (pid:%s)\n" "$SERVICE" "$PID"
+        printf "Service \"%s\" is running (pid:%s)\n" "$SERVICE" "$PID"
     else
-        printf "\"%s\" is not running\n" "$SERVICE"
+        printf "Service \"%s\" is not running\n" "$SERVICE"
     fi
 }
 

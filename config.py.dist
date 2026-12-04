@@ -1,4 +1,5 @@
 # SOLIS 2 WEB CONFIGURATION
+############################
 
 # Host or IP of MQTT broker
 BROKER_HOST = "10.20.30.40"
@@ -50,7 +51,8 @@ INDEX_PLOT_TYPES = ['E_TODAY', 'DC_TOTALPOWER', 'APPARENT_POWER']
 
 # Create static files in web dir
 WEBSTATIC = True
-# Files in WEBDIR/static. If you set WEBSTATIC to False you'll have manually copy them.
+
+# Files in webdir/static. If you set WEBSTATIC to False, you'll have to copy them manually
 WEBSTATIC_FILES = [
     "helper.js",
     "assets/css/simple.css",

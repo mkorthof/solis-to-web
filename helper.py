@@ -169,7 +169,7 @@ def plot_html(period, plot):
 
 # TODO: inverter fields: 'INVERTER_SN' 'INVERTER_VER'
 #       collector fields: 'WORKMODE' 'COLLECTOR_VER' 'PRODUCT_MODEL'
-def set_index_values(payload, data):
+def set_index_values(payload, data) -> dict:
     ''' Get values used in index.html from current payload and recent data '''
     yesterday_values = list(data['yesterday'].values()) if data.get('yesterday') else {}
     yesterday_last = yesterday_values[1] if len(yesterday_values) > 1 else next(iter(yesterday_values), {})
@@ -206,7 +206,7 @@ def set_index_values(payload, data):
 
 
 def write_data(payload):
-    ''' Get data from json. Generate and write index, plot and message as html files '''
+    ''' Get data from json. Generate and write plot and message as html files and update index '''
     data = {}
     for period in config.PERIODS:
         data[period] = message.get(period)

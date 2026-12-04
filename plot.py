@@ -79,7 +79,7 @@ def write_plot(period, plot_key, values, chart_type):
     #   fig.write_html(f'{config.WEBDIR}/plot.html', include_plotlyjs='cdn')    
     #   fig.to_html(include_plotlyjs='directory', full_html=False    
     if not period:
-        print('ERROR: plot - missing "period" parameter, skip ')
+        print('ERROR: plot - missing "period" parameter, skip')
         return
     plot_params = config.PLOTS[plot_key]
     if plot_params.get('disabled'):

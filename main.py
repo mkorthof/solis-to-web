@@ -22,7 +22,7 @@ import time
 ''' Gets data using MQTT Client and creates html files '''
 
 
-EXPECTED_CONFIG = {
+CONFIG_SCHEMA = {
     "BROKER_HOST": str,
     "BROKER_PORT": int,
     "BROKER_USERNAME": str,
@@ -80,7 +80,7 @@ def message_worker():
 
 def load_env_overrides() -> bool:
     """ Overwrites config attributes from environment variables, if set """
-    for key, expected_type in EXPECTED_CONFIG.items():
+    for key, expected_type in CONFIG_SCHEMA.items():
         env_val = os.environ.get(key)
         if env_val is not None:
             try:
@@ -104,7 +104,7 @@ def is_valid_config() -> bool:
     """ Validates that config attributes exist and match expected types """
     if not load_env_overrides():
         return False
-    for key, expected_type in EXPECTED_CONFIG.items():
+    for key, expected_type in CONFIG_SCHEMA.items():
         val = getattr(config, key, None)
         if not isinstance(val, expected_type):
             print(f'Unexpected setting {key}={val}')
@@ -151,7 +151,7 @@ def on_message(client, userdata, message):
     with open(f'{config.WEBDIR}/index.html', 'w', encoding='utf-8', errors='ignore') as f:
         f.write(web.index_html(helper.set_index_values(payload, {})))
     message_queue.put(message)
-    print(f'{helper.fmt_date_time()} INFO: Enqueued message from topic: "{message.topic}"\n')
+    print(f'{helper.fmt_date_time()} INFO: Enqueued message from topic: "{message.topic}"')
 
 
 def test(period):
@@ -221,7 +221,7 @@ def main():
     else:
         print(f'{helper.fmt_date_time()} ERROR: startup failed after max retries, exiting...')
         sys.exit(1)
-    # reconnect options already handled by loop_forever
+    # reconnect options are already handled by 'loop_forever'
     # using loop_start instead of loop_forever:
     #   client.reconnect_delay_set(min_delay=1, max_delay=60)
     #   client.loop_forever(retry_first_connection=True)
