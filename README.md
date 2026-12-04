@@ -9,6 +9,8 @@ Tested with [Solis 4G Mini Inverter](https://www.solisinverters.au/product_detai
 - Creates index.html showing yield, power, etc graphs with [Plotly](https://plotly.com/python)
 - SolisCloud not needed, data stays local 
 
+View [Screenshot](screenshot.png)
+
 ## Requirements
 
 A Solis Data Logger stick ([Solis-S2-WL-ST](https://www.solisinverters.com/global/accessories9/S2_WL_ST_gl.html)), a [MQTT broker](https://mqtt.org) (Eclipse [Mosquitto](https://mosquitto.org)) and optionally a web server.
