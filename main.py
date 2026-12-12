@@ -151,7 +151,7 @@ def on_message(client, userdata, message):
     with open(f'{config.WEBDIR}/index.html', 'w', encoding='utf-8', errors='ignore') as f:
         f.write(web.index_html(helper.set_index_values(payload, {})))
     message_queue.put(message)
-    print(f'{helper.fmt_date_time()} INFO: Enqueued message from topic: "{message.topic}"')
+    print(f'{helper.fmt_date_time()} INFO: Enqueued message from topic: "{message.topic}"\n')
 
 
 def test(period):

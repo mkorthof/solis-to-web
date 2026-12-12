@@ -1,16 +1,13 @@
 [Unit]
-Description=Solis 2 Web (run.sh)
+Description=Solis 2 Web
 Wants=network-online.target
 After=network-online.target
 
 [Service]
-Type=forking
+Type=simple
 User=<YOUR-USER>
-WorkingDirectory=/home/<YOUR-USER>/solis-to-web
-PIDFile=/home/<YOUR-USER>/solis-to-web/solis.pid
-ExecStart=/bin/sh /home/<YOUR-USER>/solis-to-web/run.sh start
-ExecStop=/bin/sh /home/<YOUR-USER>/solis-to-web/run.sh stop
-Environment="PATH=/home/<YOUR-USER>/.local/bin:/usr/local/bin:/usr/bin:/bin"
+WorkingDirectory=<INSTALL-DIR>
+ExecStart=/<INSTALL-DIR>/solis-to-web/.venv/bin/python main.py
 Environment=PYTHONUNBUFFERED=1
 Restart=on-failure
 RestartSec=5
