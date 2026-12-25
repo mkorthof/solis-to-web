@@ -51,7 +51,6 @@ INDEX_PLOT_TYPES = ['E_TODAY', 'DC_TOTALPOWER', 'APPARENT_POWER']
 
 # Create static files in web dir
 WEBSTATIC = True
-
 # Files in webdir/static. If you set WEBSTATIC to False, you'll have to copy them manually
 WEBSTATIC_FILES = [
     "helper.js",
@@ -72,17 +71,20 @@ WEBSTATIC_FILES = [
 #       'div' divides field values (e.g. 1000 for W to kW), default is 1,
 #       'unit' for y label,
 #       'type' bar or line,
-#       'color' for line,
+#       'color' for line or bar,
 #       'num': [0-3] to select PV1-4, default is 0 (optional)
 #       'disabled': True|False, default is False (optional)
 #   }
-# SolisCloud calls DC_TOTALPOWER "Power" and "DC Power PV 1(W)"
+#
+# Colors: https://plotly.com/python/css-colors/
+# SolisCloud: DC_TOTALPOWER is called "Power" and "DC Power PV 1(W)"
+#
 PLOTS = {
     "APPARENT_POWER": { 'name': 'Apparent Power', 'div': 1, 'unit': 'VA', 'type': 'line', 'type': 'line', 'color': 'darkred'},
     "DC_TOTALPOWER": { 'name': 'DC Total Power', 'div': 1, 'unit': 'W', 'type': 'line', 'color': 'red' },
     "REACTIVE_POWER": { 'name': 'Reactive Power', 'div': 1, 'unit': 'Var', 'type': 'line', 'color': 'purple' },
     "POWER_FACTOR": { 'name': 'Power Factor', 'div': 1, 'unit': 'pf%', 'type': 'line', 'color': 'blue' },
-    "E_TODAY": { 'name': 'Energy Yield', 'div': 10, 'unit': 'kWh', 'type': 'bar', 'color': 'green' },
+    "E_TODAY": { 'name': 'Energy Yield', 'div': 10, 'unit': 'kWh',  'type_today': 'bar', 'type': 'line', 'color': 'green' },
     "U_PV": { 'name': 'DC Voltage PV', 'div': 1, 'unit': 'V', 'type': 'line', 'color': 'brown', 'num': 0 },
     "I_PV": { 'name': 'DC Current PV', 'div': 1, 'unit': 'A', 'type': 'line', 'color': 'orange', 'num': 0  },
     "U_MPPT": { 'name': 'DC Voltage MPPT ', 'div': 1, 'unit': 'V', 'type': 'line', 'color': 'brown', 'num': 0  },

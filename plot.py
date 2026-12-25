@@ -92,6 +92,8 @@ def write_plot(period, plot_key, values, chart_type):
         return
     # x-axis values needs to be datetime obj or iso date str
     try:
+        if period == 'today' and plot_params.get('type_today'):
+            chart_type = plot_params['type_today']
         # fig = px.line(x=plot_x, y=plot_y, values, title=f'📈 {period.capitalize()} - {plot_params['name']}')) 
         if chart_type == 'line':
             fig = px.line(
