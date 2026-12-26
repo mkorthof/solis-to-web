@@ -1,21 +1,21 @@
 # Solis 2 Web
 
-*Gets Solis Inverter data and stores it as web pages including graphs*
+*Gets Solis Inverter data and stores it as web pages, including graphs*
 
 Tested with [Solis 4G Mini Inverter](https://www.solisinverters.au/product_detail/Solis-mini-(700-3600)-4G)
+
+View [Screenshot](screenshot.png)
 
 - Uses [MQTT](https://mqtt.org), subscribes to inverters 'update' topic and gets messages with [Paho](https://eclipse.dev/paho)
 - Messages are stored as json files
 - Creates index.html showing yield, power, etc graphs with [Plotly](https://plotly.com/python)
 - SolisCloud not needed, data stays local 
 
-View [Screenshot](screenshot.png)
-
 ## Requirements
 
 A Solis Data Logger stick ([Solis-S2-WL-ST](https://www.solisinverters.com/global/accessories9/S2_WL_ST_gl.html)), a [MQTT broker](https://mqtt.org) (Eclipse [Mosquitto](https://mosquitto.org)) and optionally a web server.
 
-Make sure Data Stick is inserted in the Inverter and can connect to the MQTT broker (Mosquitto).
+Make sure the Data Stick is inserted in the Inverter and can connect to the MQTT broker (Mosquitto).
 
 Goto webadmin page of Data Logger stick:
 
@@ -40,15 +40,15 @@ Edit config\.py:
 
 By default a sqlite db is created called 'solis.db'.
 
-To import existing json files into database, run: `uv run main.py --import-db`
+To optionally import any existing json files you may already have into database, run: `uv run main.py --import-db`
 
 To manually create db: `uv run main.py --create-db` (or copy database/solis.dist.db)
 
 ## Update
 
-Remember check for config changes after updating (see [commits](https://github.com/mkorthof/solis-to-web/commits/master/)).
+Remember to check for config changes after updating (see [commits](https://github.com/mkorthof/solis-to-web/commits/master/)).
 
-To convert old `YYYYmmdd_MMHHSS_solis.json` files to new path and filename `YYYY/mm/d/timestamp.json`, run `uv run main.py --convert-files`
+To convert old version (2026) `YYYYmmdd_MMHHSS_solis.json` files to new path and filename `YYYY/mm/d/timestamp.json`, run `uv run main.py --convert-files`
 
 ## Running
 
